@@ -1,0 +1,13 @@
+pipeline:
+  name: "event_processor"
+  buffer_size: 1024
+  window_size: 60
+  parallelism: 4
+sources:
+  - type: "socket"
+    host: "localhost"
+    port: 9999
+sinks:
+  - type: "console"
+  - type: "file"
+    path: "output/events.json"
